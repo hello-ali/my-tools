@@ -1,0 +1,14 @@
+name: Downloader
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Download
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/ValdikSS/GoodbyeDPI/releases/download/0.2.2/goodbyedpi-0.2.2.zip" -OutFile "goodbyedpi.zip"
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyFile
+          path: goodbyedpi.zip
